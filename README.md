@@ -9,6 +9,8 @@ A static website for Bianca Design & Marketing. The current site source and visu
 ```text
 .
 ├── index.html
+├── robots.txt
+├── sitemap.xml
 ├── images/
 │   └── bianca-promo.jpg
 ├── Bianca Web Ads
@@ -16,7 +18,8 @@ A static website for Bianca Design & Marketing. The current site source and visu
 └── README.txt
 ```
 
-- `index.html` is the GitHub Pages entry point.
+- `index.html` is the GitHub Pages entry point, with responsive mobile navigation, accessibility skip link and search/social metadata.
+- `robots.txt` and `sitemap.xml` expose the public page to compliant search crawlers.
 - `images/bianca-promo.jpg` is the promotional image used by the page.
 - `Bianca Web Ads` is the shareable advertising copy.
 - `Bianca-Website-Hosting.zip` is retained as an archive/backup. Do not remove it as part of routine cleanup.
