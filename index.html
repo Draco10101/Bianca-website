@@ -1,5 +1,20 @@
 <!DOCTYPE html><html lang="en"><head>
-<meta name="viewport" content="width=device-width, initial-scale=1"><style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071326">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bianca Design &amp; Marketing">
+<meta property="og:title" content="Bianca Design &amp; Marketing | Let's Grow Your Business">
+<meta property="og:description" content="Creative design and marketing services: branding, promotional graphics, social content and advert videos.">
+<meta property="og:url" content="https://draco10101.github.io/Bianca-website/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bianca Design &amp; Marketing">
+<meta name="twitter:description" content="Professional, creative and affordable design and marketing services.">
+<link rel="canonical" href="https://draco10101.github.io/Bianca-website/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
 @charset "utf-8";
 
 :root { --navy: #071326; --navy2: #0c1d36; --gold: #e9bd63; --gold2: #ffdf91; --cream: #fff8e9; --muted: #c6ccda; --line: rgba(233,189,99,.28); }
@@ -127,8 +142,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .cards { grid-template-columns: repeat(2, 1fr); }
   .platforms { grid-template-columns: repeat(3, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
-  nav { align-items: flex-start; padding: 15px 0px; flex-direction: column; }
-  .navlinks { gap: 13px; }
+  nav { align-items: center; padding: 15px 0px; flex-direction: row; flex-wrap:wrap; }
+  .menu-toggle { display:block; margin-left:auto; }
+  .navlinks { display:none; width:100%; flex-direction:column; align-items:stretch; gap:13px; padding:16px 0 8px; }
+  .navlinks.open { display:flex; }
+  .navlinks a { padding:8px 0; }
+  .navlinks .btn { width:100%; }
 }
 
 @media (max-width: 480px) {
@@ -140,6 +159,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .topbar .wrap { font-size: 0.78rem; }
   .contact-box { padding: 28px 16px; }
 }
+  .skip-link { position:absolute; left:-9999px; top:8px; z-index:100; padding:10px 14px; background:var(--gold2); color:var(--navy); border-radius:8px; font-weight:700; }
+  .skip-link:focus { left:8px; }
+  .menu-toggle { display:none; border:1px solid var(--line); border-radius:9px; padding:8px 12px; background:transparent; color:var(--gold2); font-size:1.35rem; cursor:pointer; }
 </style><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="theme-color" content="#071326">
   <meta name="description" content="Bianca Design &amp; Marketing — professional, creative and affordable design and marketing services. Your idea. My creativity. Let's grow together.">
   <title>Bianca Design &amp; Marketing | Let's Grow Your Business</title>
@@ -147,16 +169,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 </head>
 <body>
   <div class="topbar"><div class="wrap"><span>Professional · Creative · Affordable</span><span>WhatsApp: 073 560 1748</span></div></div>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header>
     <nav class="wrap" aria-label="Main navigation">
       <a class="brand" href="#home">BIANCA <small>DESIGN &amp; MARKETING</small></a>
-      <div class="navlinks">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      <div class="navlinks" id="primary-nav">
         <a href="#services">Services</a><a href="#platforms">Platforms</a><a href="#about">About</a><a href="#contact">Contact</a>
         <a class="btn" href="https://wa.me/27735601748?text=Hi%20Bianca%2C%20I%27d%20like%20to%20ask%20about%20your%20services.">Let's Talk ↗</a>
       </div>
     </nav>
   </header>
-  <main>
+  <main id="main">
     <section class="hero" id="home">
       <div class="wrap hero-grid">
         <div>
@@ -237,4 +261,24 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <a class="whatsapp-float" aria-label="Chat to Bianca on WhatsApp" href="https://wa.me/27735601748?text=Hi%20Bianca%2C%20I%27d%20like%20to%20ask%20about%20your%20services.">☏</a>
   
 
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"Bianca Design & Marketing","description":"Creative design and marketing services including branding, promotional graphics, social media content and advert videos.","telephone":"+27735601748","url":"https://draco10101.github.io/Bianca-website/","areaServed":"South Africa"}
+  </script>
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+    menuToggle?.addEventListener("click", () => {
+      const open = primaryNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      menuToggle.textContent = open ? "×" : "☰";
+    });
+    primaryNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      primaryNav.classList.remove("open");
+      menuToggle?.setAttribute("aria-expanded", "false");
+      if (menuToggle) { menuToggle.textContent = "☰"; menuToggle.setAttribute("aria-label", "Open navigation"); }
+    }));
+    const year = document.getElementById("year");
+    if (year) year.textContent = new Date().getFullYear();
+  </script>
 </body></html>
